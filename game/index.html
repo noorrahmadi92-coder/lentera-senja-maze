@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lentera Senja — Labirin Bambu</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="brand-mark" aria-hidden="true"></div>
+      <div>
+        <h1>LENTERA SENJA</h1>
+        <p>Labirin bambu menuju Gerbang Fajar</p>
+      </div>
+    </div>
+    <div class="stat"><span class="stat-label">WAKTU · TIME</span><span class="stat-value" id="hud-time">00:00.0</span></div>
+    <div class="stat"><span class="stat-label">LANGKAH · STEPS</span><span class="stat-value" id="hud-steps">0</span></div>
+    <div class="stat"><span class="stat-label">LEVEL</span><span class="stat-value" id="hud-level">1 / 5</span></div>
+    <div class="stat"><span class="stat-label">PECAHAN MATAHARI</span><span class="stat-value" id="hud-shards">◇ ◇ ◇</span></div>
+    <div class="stat stat-oil">
+      <span class="stat-label">MINYAK LENTERA</span>
+      <div id="oil-track"><div id="oil-fill"></div></div>
+      <span class="stat-sub" id="hud-oil">100%</span>
+    </div>
+  </header>
+
+  <main id="layout">
+    <section id="stage-wrap">
+      <canvas id="stage" width="880" height="600"></canvas>
+      <div id="toast" hidden></div>
+
+      <div id="overlay-start" class="overlay">
+        <div class="card">
+          <p class="eyebrow">PENJAGA LENTERA · SENJA TERAKHIR</p>
+          <h2>Lentera Senja</h2>
+          <p class="story">Susuri labirin bambu sebelum malam menelan jalan pulang.
+            Kumpulkan <strong>3 pecahan matahari</strong> di ujung-ujung buntu untuk membuka
+            <strong>Gerbang Fajar</strong> yang berpendar emas — jaga minyak lenteramu,
+            dan jangan sampai penjaga bayangan menangkapmu.</p>
+          <div class="controls-grid">
+            <div><kbd>W A S D</kbd><kbd>← ↑ ↓ →</kbd><span>Berjalan</span></div>
+            <div><kbd>Klik sel</kbd><span>Jalan otomatis (A*) · klik lagi = batal</span></div>
+            <div><kbd>Shift</kbd><span>Sprint — menguras minyak</span></div>
+            <div><kbd>R</kbd><span>Ulang level</span></div>
+          </div>
+          <button id="btn-start" class="primary">Nyalakan Lentera — Mulai</button>
+          <p class="fine">Peta di kanan terisi sambil kamu berjalan. Salah belok menghabiskan waktu dan minyak.</p>
+        </div>
+      </div>
+
+      <div id="overlay-win" class="overlay" hidden>
+        <div class="card">
+          <p class="eyebrow">GERBANG FAJAR TERBUKA</p>
+          <h2>Fajar Menyambutmu</h2>
+          <div id="win-stars">★★★</div>
+          <div class="win-stats">
+            <div><span>Waktu</span><strong id="win-time">00:00.0</strong></div>
+            <div><span>Langkah</span><strong id="win-steps">0</strong></div>
+            <div><span>Par level</span><strong id="win-par">0:00</strong></div>
+            <div><span>Level</span><strong id="win-level">1</strong></div>
+          </div>
+          <p class="story" id="win-note"></p>
+          <div class="row">
+            <button id="btn-next" class="primary">Level Berikutnya →</button>
+            <button id="btn-replay">Ulangi Level Ini</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside id="side">
+      <div class="panel">
+        <div class="panel-head"><h3>PETA LABIRIN</h3><span id="map-pct">0% dijelajahi</span></div>
+        <canvas id="minimap" width="272" height="196"></canvas>
+        <div class="legend">
+          <span><i class="dot dot-player"></i>Kamu</span>
+          <span><i class="dot dot-exit"></i>Gerbang Fajar</span>
+          <span><i class="dot dot-shard"></i>Pecahan</span>
+          <span><i class="dot dot-sentry"></i>Bayangan</span>
+        </div>
+      </div>
+
+      <div class="panel" id="objective-panel">
+        <h3>TUJUAN</h3>
+        <p id="objective">Kumpulkan 3 pecahan matahari, lalu capai Gerbang Fajar.</p>
+        <p id="level-name"></p>
+      </div>
+
+      <div class="panel">
+        <h3>LEVEL</h3>
+        <div id="level-buttons"></div>
+        <div class="row">
+          <button id="btn-new">⟳ Labirin Baru</button>
+          <button id="btn-mute">🔊 Suara</button>
+        </div>
+        <p class="fine">Klik sel mana pun di labirin untuk berjalan otomatis ke sana.
+          Shift untuk sprint. Minyak habis = lentera padam dan pandangan menyempit.</p>
+      </div>
+    </aside>
+  </main>
+  <footer>WASD / panah untuk berjalan · klik sel = rute otomatis A* · Shift = sprint · R = ulang · M = bisu</footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
